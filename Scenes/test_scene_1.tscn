@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://e08yuyvmrj07"]
+
+[ext_resource type="PackedScene" uid="uid://cjjme810w64ii" path="res://Vehicle/Vehicle.tscn" id="1_ycncn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ycncn"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_3uhc7"]
+sky_material = SubResource("ProceduralSkyMaterial_ycncn")
+
+[sub_resource type="Environment" id="Environment_rv40b"]
+background_mode = 2
+sky = SubResource("Sky_3uhc7")
+tonemap_mode = 3
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jqrdv"]
+size = Vector2(10, 10)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_7gh0y"]
+data = PackedVector3Array(5, 0, 5, -5, 0, 5, 5, 0, -5, -5, 0, 5, -5, 0, -5, 5, 0, -5)
+
+[node name="TestScene1" type="Node3D" unique_id=1476496802]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=32280524]
+environment = SubResource("Environment_rv40b")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1287473044]
+transform = Transform3D(-0.068015285, 0.8030299, -0.5920447, 0, 0.5934189, 0.8048938, 0.9976843, 0.05474508, -0.040361553, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Plane" type="StaticBody3D" parent="." unique_id=403942121]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Plane" unique_id=1604848139]
+mesh = SubResource("PlaneMesh_jqrdv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plane" unique_id=1327510345]
+shape = SubResource("ConcavePolygonShape3D_7gh0y")
+
+[node name="Vehicle" parent="." unique_id=1075123903 instance=ExtResource("1_ycncn")]
+transform = Transform3D(0.12101619, 0, 0.9926505, 0, 1, 0, -0.9926505, 0, 0.12101619, 0.32902896, 0.9783263, 0.79892087)
+mass = 2303.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1843308029]
+transform = Transform3D(-1, 0, 8.7422784e-08, 2.9702873e-08, 0.94051176, 0.3397613, -8.2222144e-08, 0.3397613, -0.94051176, 0.33385634, 0.44054723, -3.5597808)
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=613396714]
