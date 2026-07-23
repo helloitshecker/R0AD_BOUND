@@ -10,6 +10,10 @@ extends Node3D
 @onready var wheel_fr_ray : RayCast3D = $"../WheelFR/Axel/Ray"
 @onready var wheel_rl_ray : RayCast3D = $"../WheelRL/Axel/Ray"
 @onready var wheel_rr_ray : RayCast3D = $"../WheelRR/Axel/Ray"
+@onready var wheel_fl_ray_up : RayCast3D = $"../WheelFL/Axel/RayUp"
+@onready var wheel_fr_ray_up : RayCast3D = $"../WheelFR/Axel/RayUp"
+@onready var wheel_rl_ray_up : RayCast3D = $"../WheelRL/Axel/RayUp"
+@onready var wheel_rr_ray_up : RayCast3D = $"../WheelRR/Axel/RayUp"
 @onready var wheel_fl : Node3D = $"../WheelFL"
 @onready var wheel_fr : Node3D = $"../WheelFR"
 @onready var wheel_rl : Node3D = $"../WheelRL"
@@ -87,3 +91,7 @@ func build_raycasts() -> void:
 	wheel_fr_ray.target_position.y = -fr_s
 	wheel_rl_ray.target_position.y = -rl_s
 	wheel_rr_ray.target_position.y = -rr_s
+	wheel_fl_ray_up.target_position.y = fl_s
+	wheel_fr_ray_up.target_position.y = fr_s
+	wheel_rl_ray_up.target_position.y = rl_s
+	wheel_rr_ray_up.target_position.y = rr_s
